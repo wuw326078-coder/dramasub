@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dramasub"
+version = "0.1.0"
+description = "Local AI short-drama & vertical video translator with soft subtitle-band blur masking, 9:16 burned-in captions, and batch compilation."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+  {name = "Hazelhollow Labs"}
+]
+keywords = ["video", "subtitles", "whisper", "short-drama", "tiktok", "reels", "shorts", "ffmpeg", "translation", "ai-agent"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Intended Audience :: End Users/Desktop",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Multimedia :: Video",
+]
+dependencies = [
+  "faster-whisper>=1.0.0",
+  "numpy>=1.24.0",
+  "av>=12.0.0",
+]
+
+[project.optional-dependencies]
+tts = ["edge-tts>=6.1.0"]
+dev = ["pytest>=8.0.0"]
+
+[project.scripts]
+dramasub = "dramasub.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["dramasub*"]
