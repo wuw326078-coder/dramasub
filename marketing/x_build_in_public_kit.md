@@ -12,7 +12,7 @@
 - **Display Name**: `DramaSub · Local AI Video Tools` (or `Hazelhollow Labs`)
 - **Bio**:
   `Building open-source local AI tools & Agent Skills for short-drama creators. Translate 9:16 videos locally with soft hard-sub blur masking ($0/min). MIT CLI + Pro Studio 👇`
-- **Website Link**: `https://YOUR_GITHUB_USERNAME.github.io/dramasub/`
+- **Website Link**: `https://wuw326078-coder.github.io/dramasub/`
 - **Pinned Image**: `docs/assets/dramasub_card.png` (1000×1000 HD product card)
 
 ---
@@ -29,7 +29,7 @@
 > - Drop-in `SKILL.md` for AI coding agents
 >
 > Free CLI on GitHub 👇
-> https://github.com/YOUR_GITHUB_USERNAME/dramasub
+> https://github.com/wuw326078-coder/dramasub
 
 ### Post 2 — Technical Pain Point Demo (Attach Side-by-Side Frame of `--blur-band`)
 > Quick tip if you localize vertical C-Dramas or K-Dramas for TikTok/Reels/Shorts:
@@ -48,7 +48,7 @@
 > 3. `social-copy-compliance-guard` — pre-publish title-cap & risk-word linter
 >
 > Drop straight into Antigravity / Claude Code / Codex:
-> https://github.com/YOUR_GITHUB_USERNAME/creator-ops-skills
+> https://github.com/wuw326078-coder/creator-ops-skills
 
 ### Post 4 — Why It's 100% Free Open Source (Developer Community Hook)
 > Everything in DramaSub + our 3 Creator Ops Agent Skills is 100% free and MIT open source on GitHub.

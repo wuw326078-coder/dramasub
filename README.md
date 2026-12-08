@@ -28,7 +28,7 @@ Most vertical video translators either charge $0.50–$2.00 per minute in the cl
 Requires **Python 3.10+** and **FFmpeg** (`brew install ffmpeg` on macOS or `apt install ffmpeg` on Ubuntu).
 
 ```bash
-git clone https://github.com/<your-org>/dramasub.git
+git clone https://github.com/wuw326078-coder/dramasub.git
 cd dramasub
 pip install -e .
 dramasub doctor
