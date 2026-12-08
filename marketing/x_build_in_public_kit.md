@@ -71,7 +71,13 @@
 
 ## 3. USD Checkout Setup Checklist (HAZELHOLLOW REUTERSKIOLD LLC)
 
-1. Open **Lemon Squeezy** (Merchant of Record — handles global VAT/sales tax automatically) or **Gumroad**.
+> **Note (2026)**: Lemon Squeezy stopped accepting new stores and is winding down (ending March 31, 2027). Use an active Merchant of Record (MoR) instead:
+
+1. Choose an active Merchant of Record (handles global VAT/sales tax automatically):
+   - **Polar.sh** (recommended for GitHub open-source tools: sign in with GitHub, `$0/mo`, `5% + $0.50`)
+   - **Creem** (lowest flat MoR fee: `3.9% + $0.40`, `$0/mo`, no international card surcharge)
+   - **Paddle** (`5% + $0.50`, enterprise-grade, supports select localized wallets)
+   - **Gumroad** (`10%` flat, fastest zero-website setup for initial validation)
 2. Connect your US LLC (`HAZELHOLLOW REUTERSKIOLD LLC`) + US business bank payout.
 3. Create 2 products / variants:
    - **DramaSub Studio Pro** — `$29` one-time (attach packaged zip of local Web Studio UI + launchers)
