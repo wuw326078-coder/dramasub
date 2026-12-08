@@ -90,24 +90,11 @@ Then ask your agent:
 
 ---
 
-## DramaSub Open Source vs. DramaSub Studio Pro
+## Free & Open Source (MIT)
 
-| Feature | Open Source CLI (MIT) | DramaSub Studio Pro ($29 One-Time) |
-|---|:---:|:---:|
-| Local `faster-whisper` ASR + `.srt` export | ✅ | ✅ |
-| Soft subtitle-band blur mask (`--blur-band`) | ✅ | ✅ |
-| Free & OpenAI-compatible batch translation | ✅ | ✅ |
-| Apple Silicon / NVENC hardware rendering | ✅ | ✅ |
-| Visual Web Studio UI (drag & drop queue + live frame preview) | — | ✅ |
-| Neural AI Voiceover Dubbing (`edge-tts` multi-voice sync) | — | ✅ |
-| 3:4 Vertical Cover Generator & Custom Brand Watermarks | — | ✅ |
-| 1-Click macOS / Windows Launcher + Commercial Agency Templates | — | ✅ |
-
-👉 **Get DramaSub Studio Pro**: [Studio Landing Page](docs/index.html) *(Hosted via GitHub Pages once published)*
-
----
+`dramasub` is **100% free and open source under the MIT license** — zero paywalls, zero cloud fees, zero telemetry. Contributions, pull requests, and new subtitle themes are welcome!
 
 ## License
 
-MIT © 2026 **Hazelhollow Labs (HAZELHOLLOW REUTERSKIOLD LLC)**.  
+MIT © 2026 **Hazelhollow Labs**.  
 Users are solely responsible for ensuring they hold distribution rights or authorization for any video media they translate or publish.

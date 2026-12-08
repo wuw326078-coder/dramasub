@@ -50,16 +50,15 @@
 > Drop straight into Antigravity / Claude Code / Codex:
 > https://github.com/YOUR_GITHUB_USERNAME/creator-ops-skills
 
-### Post 4 — Open-Core Monetization Transparency (Indie Hacker Audience)
-> Open-core structure for our creator toolkit:
+### Post 4 — Why It's 100% Free Open Source (Developer Community Hook)
+> Everything in DramaSub + our 3 Creator Ops Agent Skills is 100% free and MIT open source on GitHub.
 >
-> - CLI + Agent Skills: 100% free & MIT open source on GitHub
-> - Studio Pro ($29 one-time): visual local web UI, AI voiceover dubbing presets, 3:4 cover generator, 1-click Mac/Win launcher
+> No subscriptions, no per-minute cloud tax, no telemetry. Fork it, drop the `SKILL.md` into your agent, and adapt it to your own workflow.
 >
-> No subscriptions, no per-minute cloud tax. Built for solo short-drama editors and agencies.
+> More open-source AI agent utilities dropping soon — follow along as we build in public.
 
 ### Post 5 — Batch Compilation Workflow Tip
-> Localizing a 60-episode short drama manually is miserable.
+> Localizing a 60-episode authorized series manually is miserable.
 >
 > Two commands in DramaSub:
 > `dramasub batch ./raw_eps -o ./en_eps --source zh --target en --blur-band --workers 2`
@@ -69,17 +68,7 @@
 
 ---
 
-## 3. USD Checkout Setup Checklist (HAZELHOLLOW REUTERSKIOLD LLC)
+## 3. Future Paid SaaS Checkout Note (Paddle — When Ready for a High-Value Commercial Product)
 
-> **Note (2026)**: Lemon Squeezy stopped accepting new stores and is winding down (ending March 31, 2027). Use an active Merchant of Record (MoR) instead:
-
-1. Choose an active Merchant of Record (handles global VAT/sales tax automatically):
-   - **Polar.sh** (recommended for GitHub open-source tools: sign in with GitHub, `$0/mo`, `5% + $0.50`)
-   - **Creem** (lowest flat MoR fee: `3.9% + $0.40`, `$0/mo`, no international card surcharge)
-   - **Paddle** (`5% + $0.50`, enterprise-grade, supports select localized wallets)
-   - **Gumroad** (`10%` flat, fastest zero-website setup for initial validation)
-2. Connect your US LLC (`HAZELHOLLOW REUTERSKIOLD LLC`) + US business bank payout.
-3. Create 2 products / variants:
-   - **DramaSub Studio Pro** — `$29` one-time (attach packaged zip of local Web Studio UI + launchers)
-   - **DramaSub Agency License (5 seats)** — `$49` one-time
-4. Copy the two checkout URLs and replace `YOUR_PRO_CHECKOUT_URL` / `YOUR_AGENCY_CHECKOUT_URL` in `docs/index.html`, then push to GitHub Pages.
+- Keep `dramasub` and `creator-ops-skills` **100% free & MIT** to build GitHub stars, developer trust, and organic X/search distribution.
+- Apply for **Paddle** (`5% + $0.50`, Merchant of Record, global tax handled, supports US LLC `HAZELHOLLOW REUTERSKIOLD LLC`) **once a dedicated commercial web/SaaS product is live** with clear Pricing, Terms of Service, Privacy Policy, and Refund Policy pages (Paddle rejects bare or unfinished repositories).
