@@ -46,6 +46,21 @@ class TestDramaSubCore(unittest.TestCase):
         self.assertTrue(args.blur_band)
         self.assertEqual(args.theme, "cyan_tech")
 
+    def test_openai_backend_no_silent_fallback(self):
+        import os
+        from dramasub.translator import translate_lines_batch
+
+        old_key = os.environ.pop("OPENAI_API_KEY", None)
+        old_url = os.environ.pop("OPENAI_BASE_URL", None)
+        try:
+            with self.assertRaises(RuntimeError):
+                translate_lines_batch(["你好"], target_lang="en", backend="openai")
+        finally:
+            if old_key is not None:
+                os.environ["OPENAI_API_KEY"] = old_key
+            if old_url is not None:
+                os.environ["OPENAI_BASE_URL"] = old_url
+
 
 if __name__ == "__main__":
     unittest.main()

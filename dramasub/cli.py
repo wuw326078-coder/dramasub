@@ -91,12 +91,19 @@ def _cmd_batch(args) -> int:
 
 
 def _cmd_concat(args) -> int:
+    out_resolved = Path(args.output).resolve()
     paths = []
     for raw in args.inputs:
         p = Path(raw)
         if p.is_dir():
-            paths.extend(sorted(x for x in p.iterdir() if x.suffix.lower() == ".mp4"))
-        elif p.exists():
+            paths.extend(
+                sorted(
+                    x
+                    for x in p.iterdir()
+                    if x.suffix.lower() == ".mp4" and x.resolve() != out_resolved
+                )
+            )
+        elif p.exists() and p.resolve() != out_resolved:
             paths.append(p)
     res = concat_videos(paths, Path(args.output), hw_accel=not args.no_hw)
     print(json.dumps(res, ensure_ascii=False, indent=2))

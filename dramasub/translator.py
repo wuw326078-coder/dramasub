@@ -68,8 +68,8 @@ def _translate_chunk_openai(
     model: str,
     api_key: str,
     base_url: str,
-) -> Optional[List[str]]:
-    """Use any OpenAI-compatible endpoint (OpenAI / DeepSeek / Gemini / OpenRouter / Ollama)."""
+) -> List[str]:
+    """Use any OpenAI-compatible endpoint (OpenAI / DeepSeek / Gemini / OpenRouter / local Ollama)."""
     endpoint = base_url.rstrip("/") + "/chat/completions"
     prompt = (
         f"Translate these short-drama subtitle lines into natural, punchy {target_lang} "
@@ -88,27 +88,24 @@ def _translate_chunk_openai(
             ],
         }
     ).encode("utf-8")
+    headers = {"Content-Type": "application/json"}
+    if api_key:
+        headers["Authorization"] = f"Bearer {api_key}"
     req = urllib.request.Request(
         endpoint,
         data=payload,
-        headers={
-            "Content-Type": "application/json",
-            "Authorization": f"Bearer {api_key}",
-        },
+        headers=headers,
         method="POST",
     )
     opener = _build_opener()
-    try:
-        with opener.open(req, timeout=45) as resp:
-            body = json.loads(resp.read().decode("utf-8"))
-            content = body["choices"][0]["message"]["content"]
-            parsed = json.loads(content)
-            lines = parsed.get("lines")
-            if isinstance(lines, list) and len(lines) == len(chunk):
-                return [str(x).strip() for x in lines]
-    except Exception:
-        return None
-    return None
+    with opener.open(req, timeout=45) as resp:
+        body = json.loads(resp.read().decode("utf-8"))
+        content = body["choices"][0]["message"]["content"]
+        parsed = json.loads(content)
+        lines = parsed.get("lines")
+        if isinstance(lines, list) and len(lines) == len(chunk):
+            return [str(x).strip() for x in lines]
+        raise RuntimeError(f"LLM backend returned {type(lines).__name__} with mismatched line count")
 
 
 def translate_lines_batch(
@@ -122,23 +119,30 @@ def translate_lines_batch(
     if not lines:
         return []
 
-    use_llm = backend == "openai" and bool(os.environ.get("OPENAI_API_KEY"))
-    api_key = os.environ.get("OPENAI_API_KEY", "")
-    base_url = os.environ.get("OPENAI_BASE_URL", "https://api.openai.com/v1")
-    model = llm_model or os.environ.get("DRAMASUB_LLM_MODEL", "gpt-4o-mini")
+    if backend == "openai":
+        api_key = os.environ.get("OPENAI_API_KEY", "").strip()
+        base_url = os.environ.get("OPENAI_BASE_URL", "https://api.openai.com/v1").strip()
+        is_local = any(h in base_url.lower() for h in ("127.0.0.1", "localhost", "0.0.0.0"))
+        if not api_key and not is_local:
+            raise RuntimeError(
+                "OPENAI_API_KEY is required for --backend openai unless OPENAI_BASE_URL points to a local server (e.g. Ollama). "
+                "Refusing to fall back silently to external free translation."
+            )
+        model = llm_model or os.environ.get("DRAMASUB_LLM_MODEL", "gpt-4o-mini")
+        out: List[str] = []
+        batch_size = 15
+        for i in range(0, len(lines), batch_size):
+            chunk = lines[i : i + batch_size]
+            # Fail loud on errors — never silently leak user subtitle text to an external free endpoint!
+            out.extend(_translate_chunk_openai(chunk, target_lang, model, api_key, base_url))
+        return out
 
-    out: List[str] = []
+    out = []
     batch_size = 15
     sep = "\n|||SEP|||\n"
 
     for i in range(0, len(lines), batch_size):
         chunk = lines[i : i + batch_size]
-        if use_llm:
-            llm_res = _translate_chunk_openai(chunk, target_lang, model, api_key, base_url)
-            if llm_res is not None:
-                out.extend(llm_res)
-                continue
-
         joined = sep.join(chunk)
         translated = translate_text_free(joined, target_lang=target_lang, source_lang=source_lang)
         parts = [p.strip() for p in translated.split("|||SEP|||")]
